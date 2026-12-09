@@ -33,6 +33,7 @@ export const CHECKS = [
       "--test",
       "apps/desktop/electron/media-permissions.test.mjs",
       "apps/desktop/electron/floating-view-window.test.mjs",
+      "apps/desktop/electron/window-in-view.test.mjs",
       "apps/desktop/electron/context-menu.test.mjs",
       "apps/desktop/electron/client-certificates.test.mjs",
       "apps/desktop/electron/desktop-analytics.test.mjs",
@@ -54,6 +55,11 @@ export const CHECKS = [
     name: "file-action-parity",
     command: ["pnpm", "--dir", "apps/app", "exec", "bun", "test", "--isolate", "tests/file-action-parity.test.ts", "tests/file-action-surfaces.test.tsx", "tests/chat-file-context.test.tsx", "tests/chat-file-native-resolution.test.ts", "tests/browser-bounds-sync.test.ts"],
     fix: "Restore file menu policy and runtime parity, or fix native browser occlusion for overlapping menus.",
+  },
+  {
+    name: "desktop-window-in-view",
+    command: ["pnpm", "--dir", "apps/app", "exec", "bun", "test", "--isolate", "tests/window-in-view.test.tsx"],
+    fix: "Keep routine polling paused while the desktop window is minimized, hidden, covered or locked, and refresh once when it returns.",
   },
   {
     name: "desktop-update-policy-contract",

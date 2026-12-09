@@ -129,6 +129,7 @@ jobs:
           node --test
           apps/desktop/electron/media-permissions.test.mjs
           apps/desktop/electron/floating-view-window.test.mjs
+          apps/desktop/electron/window-in-view.test.mjs
           apps/desktop/electron/context-menu.test.mjs
           apps/desktop/electron/client-certificates.test.mjs
           apps/desktop/electron/desktop-analytics.test.mjs
@@ -358,6 +359,8 @@ jobs:
         run: pnpm --dir apps/app exec bun test --isolate tests/desktop-fetch-binary.test.ts tests/opencode-archive-transport.test.ts
       - name: Test shared file actions and browser-panel menu occlusion
         run: pnpm --dir apps/app exec bun test --isolate tests/file-action-parity.test.ts tests/file-action-surfaces.test.tsx tests/chat-file-context.test.tsx tests/chat-file-native-resolution.test.ts tests/browser-bounds-sync.test.ts
+      - name: Test polling pauses while the desktop window is out of view
+        run: pnpm --dir apps/app exec bun test --isolate tests/window-in-view.test.tsx
       - name: Test the desktop update policy contract
         run: node --test packages/types/test/desktop-update-policy.test.ts
       # The native quit-hook contract needs the lockfile-installed electron-updater.
